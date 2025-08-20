@@ -11,21 +11,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'PUT') {
         $id = $_GET['id'];
         
         if ($id != "") {
-            $read = $connect->query(query: "SELECT * FROM film WHERE id = '$id'");
+            $read = $connect->query(query: "SELECT * FROM anggota WHERE id = '$id'");
             $user = $read->fetch_assoc();
 
             if($user){
                 $input = json_decode(file_get_contents("php://input"));
 
-                $tahun = $input->tahun;
-                $unit = $input->unit;
-                $konsumsi = $input->konsumsi;
+                $name = $input->name;
+                $role = $input->role;
+                $class = $input->class;
                 
             
-                if ($tahun == "" || $unit == "" || $konsumsi == "") {
+                if ($name == "" || $role == "" || $class == "") {
                      $array_api = response_json(400, "Harus diisi");
                 }else {
-                    $update = $connect->query("UPDATE users SET tahun = '$tahun', unit  = '$unit', konsumsi = '$konsumsi' WHERE id = '$id'");
+                    $update = $connect->query("UPDATE anggota SET name = '$name', role  = '$role', class = '$class' WHERE id = '$id'");
             
                     $array_api = response_json(201, "berhasil update");
                 };

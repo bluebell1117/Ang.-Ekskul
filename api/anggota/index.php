@@ -6,7 +6,7 @@ include("helper.php");
 if ($_SERVER['REQUEST_METHOD'] == 'GET') {
     include("../../connect.php"); 
 
-    $read = $connect->query("SELECT * FROM users");
+    $read = $connect->query("SELECT * FROM anggota");
     $data = $read->fetch_all(MYSQLI_ASSOC);
 
     $array_api = response_json(200, "Data successfully retrieved", $data);

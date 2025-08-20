@@ -3,7 +3,7 @@
 $hostname = "localhost";
 $username = "root";
 $password = "";
-$database = "phpnative";
+$database = "user";
 
 $connect = mysqli_connect($hostname, $username, $password, $database);
 

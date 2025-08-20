@@ -11,11 +11,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'DELETE') {
         $id = $_GET['id'];
         
         if ($id != "") {
-            $read = $connect->query(query: "SELECT * FROM users WHERE id = '$id'");
+            $read = $connect->query(query: "SELECT * FROM anggota WHERE id = '$id'");
             $user = $read->fetch_assoc();
 
             if($user){
-                $destroy = $connect->query(query: "DELETE FROM users WHERE id = '$id'");
+                $destroy = $connect->query(query: "DELETE FROM anggota WHERE id = '$id'");
 
                 $array_api = response_json(status: 200, message: "Data berhasil dihapus");
             }

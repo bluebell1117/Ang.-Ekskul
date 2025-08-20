@@ -6,16 +6,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     include("../../connect.php");
     $input = json_decode(file_get_contents("php://input"));
 
-    $tahun = $input->tahun;
-    $unit = $input->unit;
-    $konsumsi = $input->konsumsi;
+    $name = $input->name;
+    $role = $input->role;
+    $class = $input->class;
     
 
-    if ($tahun == "" || $unit == "" || $konsumsi == "") {
+    if ($name == "" || $role == "" || $class == "") {
          $array_api = response_json(400, "Harus diisi");
     }
     else {
-        $store = $connect->query("INSERT INTO users (tahun, unit, konsumsi) VALUES ('$tahun', '$unit', '$konsumsi')");
+        $store = $connect->query("INSERT INTO anggota (name, role, class) VALUES ('$name', '$role', '$class')");
 
         $array_api = response_json(200, "Data berhasil disimpan");
     }
